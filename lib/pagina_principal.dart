@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projeto_flutter/pesquisa_veiculos.dart';
 
 class PaginaPrincipal extends StatelessWidget {
   const PaginaPrincipal({super.key});
@@ -21,8 +22,16 @@ class PaginaPrincipal extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Busca
             TextField(
+              readOnly: true,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const PesquisaVeiculos(),
+                  ),
+                );
+              },
               decoration: InputDecoration(
                 hintText: 'Buscar marca ou modelo...',
                 prefixIcon: const Icon(Icons.search),
@@ -35,8 +44,6 @@ class PaginaPrincipal extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-
-            // Banner de destaque
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -73,8 +80,6 @@ class PaginaPrincipal extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-
-            // Categorias
             const Text(
               'Categorias',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -93,8 +98,6 @@ class PaginaPrincipal extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-
-            // Veículos em destaque
             const Text(
               'Destaques',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -105,8 +108,6 @@ class PaginaPrincipal extends StatelessWidget {
             _carro('Honda Civic Touring', '2023 • 32.000 km', 'R\$ 134.900'),
             _carro('Volkswagen Polo TSI', '2025 • 0 km', 'R\$ 104.790'),
             const SizedBox(height: 16),
-
-            // Botão de contato
             SizedBox(
               width: double.infinity,
               height: 52,
