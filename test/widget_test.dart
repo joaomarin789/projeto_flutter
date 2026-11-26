@@ -1,30 +1,36 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:projeto_flutter/main.dart';
+import 'package:projeto_flutter/models/receita.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('converte JSON completo da API', () {
+    final r = Receita.fromJson({
+      'id': 1,
+      'name': 'Classic Margherita Pizza',
+      'ingredients': ['Pizza dough', 'Tomato sauce'],
+      'instructions': ['Preheat the oven', 'Bake'],
+      'prepTimeMinutes': 20,
+      'cookTimeMinutes': 15,
+      'servings': 4,
+      'rating': 4.6,
+      'difficulty': 'Easy',
+      'mealType': ['Dinner'],
+    });
+    expect(r.tempoTotal, 35);
+    expect(r.dificuldadeTexto, 'Fácil');
+    expect(r.avaliacaoTexto, '4,6 / 5');
+    expect(r.instrucoes.first, 'Preheat the oven');
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('campos ausentes não viram zero', () {
+    final r = Receita.fromJson({'id': 2, 'rating': 5});
+    expect(r.nome, 'Receita sem nome');
+    expect(r.tempoTotal, isNull);
+    expect(r.porcoes, isNull);
+    expect(r.ingredientes, isEmpty);
+    expect(r.avaliacaoTexto, '5,0 / 5');
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('receita sem id é rejeitada', () {
+    expect(() => Receita.fromJson({'name': 'X'}), throwsFormatException);
   });
 }
